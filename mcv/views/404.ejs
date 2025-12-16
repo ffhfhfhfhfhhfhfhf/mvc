@@ -1,0 +1,11 @@
+
+<%- include('./layout.ejs') %>
+
+<main>
+  <h1>404 — Страница не найдена</h1>
+  <p>Запрашиваемая страница не существует.</p>
+  <a href="/" class="btn">На главную</a>
+  <% if (!currentUser) { %>
+    <a href="/login" class="btn">Войти</a>
+  <% } %>
+</main>

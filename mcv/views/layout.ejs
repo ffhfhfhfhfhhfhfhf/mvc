@@ -1,0 +1,43 @@
+<!-- views/layout.ejs -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="/">Главная</a></li>
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+          <li><a href="/users">Пользователи</a></li>
+          <li><a href="/bookings">Бронирования</a></li>
+          <li><a href="/tours">Туры</a></li>
+          <li><a href="/hotels">Отели</a></li>
+          <li><a href="/countries">Страны</a></li>
+          <li><a href="/resorts">Курорты</a></li>
+          <li class="user-info">
+            👤 <%= currentUser.FIO %> 
+            <a href="/login/logout">Выход</a>
+          </li>
+        <% } else { %>
+          <li><a href="/login">Вход</a></li>
+          <li><a href="/register">Регистрация</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1><%= title %></h1>
+    <%- typeof body !== 'undefined' ? body : (typeof content !== 'undefined' ? content : '') %>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Система управления турами</p>
+  </footer>
+</body>
+</html>

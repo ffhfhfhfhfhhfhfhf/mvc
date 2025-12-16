@@ -1,0 +1,27 @@
+<%- include('../layout.ejs') %>
+
+<main>
+  <div class="form-container">
+    <h2>Добавить страну</h2>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Название:</label>
+        <input name="Название" value="<%= country?.Название || '' %>" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Добавить</button>
+        <a href="/countries" class="btn">← Назад к списку</a>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="/" class="back-to-home">← На главную</a>
+  </div>
+</main>

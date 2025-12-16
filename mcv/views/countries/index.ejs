@@ -1,0 +1,36 @@
+<!-- views/countries/index.ejs -->
+<%- include('../layout.ejs') %>
+
+<main>
+  <h1><%= title %></h1>
+
+  <a href="/countries/add" class="btn">➕ Добавить страну</a>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Название</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% countries.forEach(c => { %>
+        <tr>
+          <td><%= c.Страны_Id %></td>
+          <td><%= c.Название %></td>
+          <td>
+            <a href="/countries/edit/<%= c.Страны_Id %>" class="action-btn edit">✏️ Редактировать</a>
+            <form action="/countries/delete/<%= c.Страны_Id %>" method="POST" style="display:inline;">
+              <button type="submit" class="action-btn delete">🗑️ Удалить</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <a href="/" class="back-to-home">← На главную</a>
+</main>

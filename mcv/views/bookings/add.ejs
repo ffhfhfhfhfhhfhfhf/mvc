@@ -1,0 +1,59 @@
+<%- include('../layout.ejs') %>
+
+<main>
+  <div class="form-container">
+    <h2>Добавить бронирование</h2>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Пользователь:</label>
+        <select name="пользователь_id" required>
+          <% users.forEach(u => { %>
+            <option value="<%= u.Id_пользователь %>"><%= u.ФИО %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Тур:</label>
+        <select name="тур_id" required>
+          <% tours.forEach(t => { %>
+            <option value="<%= t.Id_Туры %>">Тур <%= t.Id_Туры %> (<%= t.дата_начала %>)</option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Отель:</label>
+        <select name="отель_id" required>
+          <% hotels.forEach(h => { %>
+            <option value="<%= h.Id_отели %>"><%= h.название %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Взрослые:</label>
+        <input type="number" name="взрослые" value="1" min="1" required>
+      </div>
+      <div class="form-group">
+        <label>Дети:</label>
+        <input type="number" name="дети" value="0" min="0" required>
+      </div>
+      <div class="form-group">
+        <label>Итоговая цена:</label>
+        <input type="number" step="0.01" name="итоговая_цена" required>
+      </div>
+      <div class="form-group">
+        <label>Дата:</label>
+        <input type="date" name="дата" required>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Добавить</button>
+        <a href="/bookings" class="btn">← Назад к списку</a>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 15px;">
+    <a href="/" class="back-to-home">← На главную</a>
+  </div>
+</main>

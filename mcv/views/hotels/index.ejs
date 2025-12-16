@@ -1,0 +1,44 @@
+<!-- views/hotels/index.ejs -->
+<%- include('../layout.ejs') %>
+
+<main>
+  <h1><%= title %></h1>
+
+  <a href="/hotels/add" class="btn">➕ Добавить отель</a>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Название</th>
+          <th>Звезды</th>
+          <th>Курорт</th>
+          <th>Описание</th>
+          <th>Фото</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% hotels.forEach(h => { %>
+        <tr>
+          <td><%= h.Id_отели %></td>
+          <td><%= h.название %></td>
+          <td><%= h.звезды %></td>
+          <td><%= h.resort ? h.resort.Название : '—' %></td>
+          <td><%= h.описание || '—' %></td>
+          <td><%= h.фото || '—' %></td>
+          <td>
+            <a href="/hotels/edit/<%= h.Id_отели %>" class="action-btn edit">✏️ Редактировать</a>
+            <form action="/hotels/delete/<%= h.Id_отели %>" method="POST" style="display:inline;">
+              <button type="submit" class="action-btn delete">🗑️ Удалить</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <a href="/" class="back-to-home">← На главную</a>
+</main>

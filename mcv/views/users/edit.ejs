@@ -1,0 +1,35 @@
+<%- include('../layout.ejs') %>
+
+<main>
+  <div class="form-container">
+    <h2>Редактировать пользователя</h2>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>ФИО:</label>
+        <input name="ФИО" value="<%= user.ФИО %>" required>
+      </div>
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email_почта" value="<%= user.email_почта %>" required>
+      </div>
+      <div class="form-group">
+        <label>Телефон:</label>
+        <input name="телефон" value="<%= user.телефон %>" required>
+      </div>
+      <div class="form-group">
+        <label>Пароль:</label>
+        <input type="password" name="пароль" value="<%= user.пароль %>" required>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Сохранить</button>
+        <a href="/users" class="btn">← Назад к списку</a>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 15px;">
+    <a href="/" class="back-to-home">← На главную</a>
+  </div>
+</main>

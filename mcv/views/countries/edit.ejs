@@ -1,0 +1,23 @@
+<%- include('../layout.ejs') %>
+
+<main>
+  <div class="form-container">
+    <h2>Редактировать страну</h2>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Название:</label>
+        <input name="Название" value="<%= country.Название %>" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Сохранить</button>
+        <a href="/countries" class="btn">← Назад к списку</a>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="/" class="back-to-home">← На главную</a>
+  </div>
+</main>

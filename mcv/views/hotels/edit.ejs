@@ -1,0 +1,43 @@
+<%- include('../layout.ejs') %>
+
+<main>
+  <div class="form-container">
+    <h2>Редактировать отель</h2>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Название:</label>
+        <input name="название" value="<%= hotel.название %>" required>
+      </div>
+      <div class="form-group">
+        <label>Звезды:</label>
+        <input type="number" min="1" max="5" name="звезды" value="<%= hotel.звезды %>" required>
+      </div>
+      <div class="form-group">
+        <label>Курорт:</label>
+        <select name="курорт_id" required>
+          <% resorts.forEach(r => { %>
+            <option value="<%= r.Id_курорты %>" <%= r.Id_курорты == hotel.курорт_id ? 'selected' : '' %>><%= r.Название %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Описание:</label>
+        <textarea name="описание"><%= hotel.описание || '' %></textarea>
+      </div>
+      <div class="form-group">
+        <label>Фото (URL):</label>
+        <input name="фото" value="<%= hotel.фото || '' %>">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Сохранить</button>
+        <a href="/hotels" class="btn">← Назад к списку</a>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="/" class="back-to-home">← На главную</a>
+  </div>
+</main>

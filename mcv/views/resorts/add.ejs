@@ -1,0 +1,35 @@
+<%- include('../layout.ejs') %>
+
+<main>
+  <div class="form-container">
+    <h2>Добавить курорт</h2>
+
+    <% if (error) { %>
+      <div class="error"><%= error %></div>
+    <% } %>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Название:</label>
+        <input name="Название" value="<%= resort?.Название || '' %>" required>
+      </div>
+      <div class="form-group">
+        <label>Страна:</label>
+        <select name="страна_id" required>
+          <% countries.forEach(c => { %>
+            <option value="<%= c.Страны_Id %>"><%= c.Название %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Добавить</button>
+        <a href="/resorts" class="btn">← Назад к списку</a>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="/" class="back-to-home">← На главную</a>
+  </div>
+</main>

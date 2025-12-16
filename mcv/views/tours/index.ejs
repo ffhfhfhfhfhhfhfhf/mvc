@@ -1,0 +1,50 @@
+<!-- views/tours/index.ejs -->
+<%- include('../layout.ejs') %>
+
+<main>
+  <h1><%= title %></h1>
+
+  <a href="/tours/add" class="btn">➕ Добавить тур</a>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Отель</th>
+          <th>Дата начала</th>
+          <th>Дата окончания</th>
+          <th>Цена за чел.</th>
+          <th>Своб. мест</th>
+          <th>Статус</th>
+          <th>Страна</th>
+          <th>Курорт</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% tours.forEach(t => { %>
+        <tr>
+          <td><%= t.Id_Туры %></td>
+          <td><%= t.hotel ? t.hotel.название : '—' %></td>
+          <td><%= t.дата_начала %></td>
+          <td><%= t.дата_окончания %></td>
+          <td><%= t.цена_за_человека %></td>
+          <td><%= t.свободные_места %></td>
+          <td><%= t.статус %></td>
+          <td><%= t.country ? t.country.Название : '—' %></td>
+          <td><%= t.resort ? t.resort.Название : '—' %></td>
+          <td>
+            <a href="/tours/edit/<%= t.Id_Туры %>" class="action-btn edit">✏️ Редактировать</a>
+            <form action="/tours/delete/<%= t.Id_Туры %>" method="POST" style="display:inline;">
+              <button type="submit" class="action-btn delete">🗑️ Удалить</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <a href="/" class="back-to-home">← На главную</a>
+</main>

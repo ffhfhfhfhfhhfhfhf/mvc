@@ -1,0 +1,63 @@
+<%- include('../layout.ejs') %>
+
+<main>
+  <div class="form-container">
+    <h2>Редактировать тур</h2>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Отель:</label>
+        <select name="отель_id" required>
+          <% hotels.forEach(h => { %>
+            <option value="<%= h.Id_отели %>" <%= h.Id_отели == tour.отель_id ? 'selected' : '' %>><%= h.название %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Дата начала:</label>
+        <input type="date" name="дата_начала" value="<%= tour.дата_начала %>" required>
+      </div>
+      <div class="form-group">
+        <label>Дата окончания:</label>
+        <input type="date" name="дата_окончания" value="<%= tour.дата_окончания %>" required>
+      </div>
+      <div class="form-group">
+        <label>Цена за человека:</label>
+        <input type="number" step="0.01" name="цена_за_человека" value="<%= tour.цена_за_человека %>" required>
+      </div>
+      <div class="form-group">
+        <label>Свободные места:</label>
+        <input type="number" name="свободные_места" value="<%= tour.свободные_места %>" required>
+      </div>
+      <div class="form-group">
+        <label>Статус:</label>
+        <input type="text" name="статус" value="<%= tour.статус %>" required>
+      </div>
+      <div class="form-group">
+        <label>Страна:</label>
+        <select name="id_страна" required>
+          <% countries.forEach(c => { %>
+            <option value="<%= c.Страны_Id %>" <%= c.Страны_Id == tour.id_страна ? 'selected' : '' %>><%= c.Название %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Курорт:</label>
+        <select name="id_курорт" required>
+          <% resorts.forEach(r => { %>
+            <option value="<%= r.Id_курорты %>" <%= r.Id_курорты == tour.id_курорт ? 'selected' : '' %>><%= r.Название %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">✅ Сохранить</button>
+        <a href="/tours" class="btn">← Назад к списку</a>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 20px;">
+    <a href="/" class="back-to-home">← На главную</a>
+  </div>
+</main>
